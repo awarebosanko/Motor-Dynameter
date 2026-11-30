@@ -14,7 +14,7 @@ const int ESC_PIN       = 5;   // BLHeli 50A ESC PWM signal
 const int LED_PIN       = 13;  // Built-in status LED
 
 // Calibration constants (tune during dry run)
-float thrust_scale       = -420.0f; // Adjust using a known mass (e.g., 385g soda can)
+float thrust_scale       = -227.4f; // Adjust using a known mass (e.g., 385g soda can)
 const int PULSES_PER_REV = 1;       // 1 reflective tape strip on motor bell = 1 pulse/rev
 
 // ==========================================

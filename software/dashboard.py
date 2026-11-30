@@ -923,12 +923,10 @@ def launch_dashboard():
                         log_event("RX < STATE: STOP", "ERR")
                     elif "FAILSAFE" in line:
                         log_event(f"RX < {line}", "ERR")
-                   elif "FAILSAFE" in line:
-                    log_event(f"RX < {line}", "ERR")
+                    elif "FAILSAFE" in line:
+                        log_event(f"RX < {line}", "ERR")
                     elif line.startswith("TEMP,"):
-                    temp_lbl.config(text=f"{line.split(',')[1]} °C")
-                    else:
-                    log_event(f"RX < {line}", "INFO") 
+                        temp_lbl.config(text=f"{line.split(',')[1]} °C")
                     else:
                         log_event(f"RX < {line}", "INFO")
 
