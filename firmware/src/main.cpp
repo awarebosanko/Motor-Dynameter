@@ -185,6 +185,18 @@ void loop() {
         lastHeartbeatTime = now;
       }
     }
+    else if (cmd == '5') {
+      thrust_scale = -227.4f;
+      scale.set_scale(thrust_scale);
+      tareLoadCell();
+      Serial.println("INFO: 5kg Load Cell Active");
+    }
+    else if (cmd == '0') {
+      thrust_scale = -113.7f; // Fine-tune once 10kg cell is mounted
+      scale.set_scale(thrust_scale);
+      tareLoadCell();
+      Serial.println("INFO: 10kg Load Cell Active");
+    }
   }
 
   // --- B. STATE MACHINE EXECUTION ---
