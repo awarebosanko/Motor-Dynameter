@@ -1,4 +1,4 @@
-﻿# This dashboard was developed by Aiden Ware Bosanko
+# This dashboard was developed by Aiden Ware Bosanko
 import serial
 import numpy as np
 import tkinter as tk
@@ -221,7 +221,7 @@ class WaterfallSplash:
 
 
 # ==========================================
-# SPACEX MISSION CONTROL DESIGN SYSTEM
+# MISSION CONTROL DESIGN SYSTEM
 # ==========================================
 UI_FONT   = "Segoe UI"
 MONO_FONT = "Consolas"
@@ -510,13 +510,32 @@ def launch_dashboard():
     seq_row.pack(fill="x")
     seq_row.grid_columnconfigure(0, weight=2, uniform="s")
     seq_row.grid_columnconfigure(1, weight=1, uniform="s")
+    seq_row.grid_columnconfigure(2, weight=1, uniform="s")
 
     step_btn = clean_btn(seq_row, "STEP SWEEP", lambda: start_step_test(), fg=C_WHITE)
     step_btn.grid(row=0, column=0, sticky="ew", padx=(0, 4))
 
     tare_btn = clean_btn(seq_row, "TARE", lambda: send_command("Z"), fg=C_SILVER)
-    tare_btn.grid(row=0, column=1, sticky="ew", padx=(4, 0))
+    tare_btn.grid(row=0, column=1, sticky="ew", padx=(4, 4))
 
+    cell_state = {"mode": "5KG"}
+
+    def toggle_load_cell():
+        if cell_state["mode"] == "5KG":
+            cell_state["mode"] = "10KG"
+            cell_btn.config(text="10KG", fg=C_AMBER, highlightbackground=C_AMBER)
+            g_thrust.max_val = 10000.0
+            g_thrust.set_value(g_thrust.val, force=True)
+            send_command("0")
+        else:
+            cell_state["mode"] = "5KG"
+            cell_btn.config(text="5KG", fg=C_WHITE, highlightbackground=C_HAIR_HI)
+            g_thrust.max_val = 1500.0
+            g_thrust.set_value(g_thrust.val, force=True)
+            send_command("5")
+
+    cell_btn = clean_btn(seq_row, "5KG", toggle_load_cell, fg=C_WHITE)
+    cell_btn.grid(row=0, column=2, sticky="ew", padx=(4, 0))
     section_lbl(rail, "DATA ACQUISITION")
     log_btn = clean_btn(rail, "RECORD CSV", lambda: toggle_logging(), fg=C_WHITE)
     log_btn.pack(fill="x")
@@ -591,8 +610,16 @@ def launch_dashboard():
             else:
                 log_event("SIM > Tared 0.0 g", "INFO")
 
+        if cmd in ("5", "0"):
+            label = "5KG" if cmd == "5" else "10KG"
+            if ser and ser.is_open:
+                ser.write(f"{cmd}\n".encode("utf-8"))
+                log_event(f"TX > {cmd}  [{label} CELL]", "INFO")
+            else:
+                log_event(f"SIM > {label} CELL", "INFO")
+
     # ==========================================
-    # 6. SPACEX RADIAL ARC GAUGE DECK + SECONDARY BUS READOUTS
+    # 6. RADIAL ARC GAUGE DECK + SECONDARY BUS READOUTS
     # ==========================================
     dial_row = tk.Frame(right_col, bg=C_VOID)
     dial_row.pack(fill="x", pady=(0, 8))
