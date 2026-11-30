@@ -624,6 +624,10 @@ def launch_dashboard():
     tk.Label(bus_bar, text="CURRENT DRAW", fg=C_MUTED, bg=C_VOID, font=(UI_FONT, 8, "bold")).pack(side="left")
     curr_lbl = tk.Label(bus_bar, text="0.00 A", fg=C_WHITE, bg=C_VOID, font=(MONO_FONT, 11, "bold"))
     curr_lbl.pack(side="left", padx=(8, 0))
+    
+    tk.Label(bus_bar, text="MOTOR TEMP", fg=C_MUTED, bg=C_VOID, font=(UI_FONT, 8, "bold")).pack(side="left", padx=(32, 0))
+    temp_lbl = tk.Label(bus_bar, text="--.- °C", fg=C_WHITE, bg=C_VOID, font=(MONO_FONT, 11, "bold"))
+    temp_lbl.pack(side="left", padx=(8, 0))
 
     tk.Frame(right_col, bg=C_HAIR, height=1).pack(fill="x", pady=(0, 6))
 
@@ -919,6 +923,12 @@ def launch_dashboard():
                         log_event("RX < STATE: STOP", "ERR")
                     elif "FAILSAFE" in line:
                         log_event(f"RX < {line}", "ERR")
+                   elif "FAILSAFE" in line:
+                    log_event(f"RX < {line}", "ERR")
+                    elif line.startswith("TEMP,"):
+                    temp_lbl.config(text=f"{line.split(',')[1]} °C")
+                    else:
+                    log_event(f"RX < {line}", "INFO") 
                     else:
                         log_event(f"RX < {line}", "INFO")
 
